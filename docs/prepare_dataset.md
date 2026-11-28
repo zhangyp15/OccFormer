@@ -1,18 +1,27 @@
 ## SemanticKITTI
 
-To prepare for SemanticKITTI dataset, please download the [KITTI Odometry Dataset](https://www.cvlibs.net/datasets/kitti/eval_odometry.php) (including color, velodyne laser data, and calibration files) and the annotations for Semantic Scene Completion from [SemanticKITTI](http://www.semantic-kitti.org/dataset.html#download). Put all `.zip` files under `OccFormer/data/SemanticKITTI` and unzip these files. Then you should get the following dataset structure:
+To prepare for SemanticKITTI dataset, please download the [KITTI Odometry Dataset](https://www.cvlibs.net/datasets/kitti/eval_odometry.php) (including color, velodyne laser data, and calibration files) and the annotations for Semantic Scene Completion from [SemanticKITTI](http://www.semantic-kitti.org/dataset.html#download). Put all `.zip` files under `OccFormer/data/SemanticKITTI` and unzip these files, which extracts them into `dataset/sequences/`. `CreateDepthFromLiDAR` loads LiDAR point clouds from `data_velodyne/velodyne/sequences/<seq>/velodyne/`, so link `data_velodyne/velodyne` to `dataset` (or move the `sequences/<seq>/velodyne/` folders under `data_velodyne/velodyne/`):
+```bash
+mkdir -p data/SemanticKITTI/data_velodyne
+ln -s ../dataset data/SemanticKITTI/data_velodyne/velodyne
+```
+Then you should get the following dataset structure:
 ```
 OccFormer
 ├── data/
 │   ├── SemanticKITTI/
 │   │   ├── data_velodyne/
-│   │   │   │   ├── velodyne/
+│   │   │   ├── velodyne/
+│   │   │   │   ├── sequences/
+│   │   │   │   │   ├── 00/
+│   │   │   │   │   │   ├── velodyne/
 │   │   ├── dataset/
-│   │   │   ├── sequences
+│   │   │   ├── sequences/
 │   │   │   │   ├── 00
 │   │   │   │   │   ├── calib.txt
 │   │   │   │   │   ├── image_2/
 │   │   │   │   │   ├── image_3/
+│   │   │   │   │   ├── velodyne/
 │   │   │   │   │   ├── voxels/
 │   │   │   │   ├── 01
 │   │   │   │   ├── 02
